@@ -1,0 +1,59 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Caption Generator</title><style>
+:root{--bg:#08080d;--card:#12121e;--line:#27273c;--text:#f4f1e8;--muted:#aaa6ba;--gold:#d4af6a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#d4af6a26,transparent),radial-gradient(700px 400px at 0 110%,#7c3aed33,transparent),var(--bg);color:var(--text)}
+.wrap{max-width:1140px;margin:auto;padding:0 22px}header{position:sticky;top:0;z-index:9;backdrop-filter:blur(14px);background:#08080dbb;border-bottom:1px solid #ffffff14}.nav{display:flex;justify-content:space-between;padding:16px 0}.logo{font-weight:900;letter-spacing:.16em}.logo span{color:var(--gold)}
+.hero{padding:60px 0 16px;text-align:center}.kicker{color:var(--gold);letter-spacing:.3em;font-weight:800;font-size:13px}h1{font-size:clamp(40px,7vw,74px);margin:14px 0;line-height:1.03}h1 em{font-style:normal;background:linear-gradient(90deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}.lead{color:var(--muted);max-width:720px;margin:auto;line-height:1.65;font-size:17px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:32px 0;align-items:start}.panel{background:linear-gradient(160deg,#151525,#0f0f1a);border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:0 24px 60px #0009}.panel h2{margin:0 0 6px;font-size:24px}.hint{color:var(--muted);margin:0 0 18px;line-height:1.55}
+textarea{width:100%;min-height:210px;background:#0b0b15;border:1px solid var(--line);border-radius:18px;color:#fff;padding:16px;font:inherit;line-height:1.6;resize:vertical;outline:none}textarea:focus{border-color:var(--gold)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}label{color:var(--muted);font-weight:700;font-size:14px;display:block;margin-bottom:8px}input[type=range]{width:100%;accent-color:var(--gold)}select{width:100%;background:#0b0b15;border:1px solid var(--line);color:#fff;border-radius:12px;padding:12px}
+.btn{background:linear-gradient(135deg,var(--gold),#f3d79b);color:#171006;border:0;border-radius:999px;padding:15px 28px;font-weight:900;cursor:pointer;transition:.25s}.btn:hover{transform:translateY(-2px)}.btn2{background:#ffffff10;border:1px solid #ffffff24;color:#fff;border-radius:999px;padding:14px 24px;font-weight:800;cursor:pointer}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.stage{aspect-ratio:16/9;border-radius:22px;background:radial-gradient(500px 260px at 70% 10%,#7c3aed66,transparent),linear-gradient(150deg,#1b1435,#0a0a14);border:1px solid var(--line);display:grid;place-items:center;padding:28px;text-align:center;position:relative;overflow:hidden}.stage:before{content:'PREVIEW';position:absolute;top:14px;left:18px;color:#ffffff55;letter-spacing:.3em;font-size:12px;font-weight:800}
+.caption{font-size:clamp(24px,4vw,40px);font-weight:900;line-height:1.35;max-width:92%}.caption span{opacity:.38;transition:.18s}.caption span.on{opacity:1;color:var(--gold);text-shadow:0 0 24px #d4af6a88}
+.prog{height:8px;background:#ffffff14;border-radius:99px;margin-top:16px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#f3d79b)}
+.list{margin-top:20px;display:grid;gap:10px;max-height:420px;overflow:auto;padding-right:4px}.cue{display:flex;gap:14px;background:#ffffff07;border:1px solid #ffffff12;border-radius:16px;padding:14px 16px;align-items:start}.cue.active{border-color:var(--gold);background:#d4af6a14}.cue time{color:var(--gold);font-weight:800;font-size:13px;white-space:nowrap;padding-top:2px}.cue p{margin:0;line-height:1.5}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:8px 0 44px}.feat{background:#ffffff07;border:1px solid #ffffff14;border-radius:22px;padding:24px}.feat p{color:var(--muted);line-height:1.6}footer{border-top:1px solid #ffffff14;color:var(--muted);padding:28px 0;text-align:center}
+@media(max-width:900px){.layout,.feats{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class='wrap nav'><div class=logo>CAPTION<span> STUDIO</span></div><span>For video editors</span></div></header>
+<main class=wrap><div class=hero><div class=kicker>CAPTION GENERATOR</div><h1>Script in. <em>Captions out.</em></h1><p class=lead>Paste your video script, split it into timed caption lines, preview the word-by-word highlight your viewers will see, then download a ready-to-import .srt file.</p></div>
+<div class=layout>
+<section class=panel><h2>Your script</h2><p class=hint>One idea per sentence works best. Timing is estimated from speaking speed.</p>
+<textarea id=script>Stop scrolling. In the next thirty seconds, I will show you how to make a website that looks expensive. First, use a dark background with one gold accent. Second, animate everything smoothly. Third, keep your sections rich and your spacing generous. That is the whole formula. Follow for more free designs and tools.</textarea>
+<div class=grid2><div><label>Words per caption <span id=wVal style='color:var(--gold)'>6</span></label><input type=range id=words min=3 max=12 value=6></div>
+<div><label>Speaking speed</label><select id=speed><option value=2.2>Calm · 132 wpm</option><option value=2.6 selected>Natural · 156 wpm</option><option value=3.1>Fast · 186 wpm</option></select></div></div>
+<div class=row><button class=btn id=gen>Generate captions</button><button class=btn2 id=sample>Load sample</button></div>
+<div class=list id=list></div></section>
+<section class=panel><h2>Word-by-word preview</h2><p class=hint>The karaoke-style highlight used in short-form video.</p>
+<div class=stage><div class=caption id=stage>Press generate, then play the preview.</div></div>
+<div class=prog><i id=bar></i></div>
+<div class=row><button class=btn id=play>Play preview</button><button class=btn2 id=stop>Stop</button><button class=btn id=srt>Download .srt</button><button class=btn2 id=copy>Copy text</button></div>
+<p class=hint id=meta style='margin-top:18px'></p></section></div>
+<div class=feats><div class=feat><h3>Timed automatically</h3><p>Each caption gets start and end times from your chosen speaking speed.</p></div><div class=feat><h3>Editor-ready .srt</h3><p>Import the file into Premiere, CapCut, DaVinci Resolve or YouTube.</p></div><div class=feat><h3>Private by design</h3><p>Everything runs in your browser. Your script never leaves the page.</p></div></div>
+</main><footer>Caption Generator — original open-source code inspired by auto-caption workflows. MIT Licence, free to use with credit.</footer>
+<script>
+const $=id=>document.getElementById(id);let cues=[],timers=[];
+const fmt=s=>{const h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),sec=String(Math.floor(s%60)).padStart(2,'0'),ms=String(Math.round((s%1)*1000)).padStart(3,'0');return h+':'+m+':'+sec+','+ms};
+const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function generate(){const per=+$('words').value,wps=+$('speed').value;
+const sentences=$('script').value.replace(/\s+/g,' ').trim().split(/(?<=[.!?])\s+/).filter(Boolean);
+cues=[];let t=0;
+sentences.forEach(s=>{const w=s.split(' ');for(let i=0;i<w.length;i+=per){const chunk=w.slice(i,i+per).join(' ');const dur=Math.max(1.1,chunk.split(' ').length/wps);cues.push({start:t,end:t+dur,text:chunk});t+=dur+0.12}});
+$('list').innerHTML=cues.map((c,i)=>`<div class=cue id=cue${i}><time>${clock(c.start)}</time><p>${c.text}</p></div>`).join('');
+$('meta').textContent=cues.length+' captions · about '+clock(t)+' of speaking time · ready to download.';
+$('stage').textContent=cues.length?cues[0].text:'Add a script first.';$('bar').style.width='0'}
+function stopPreview(){timers.forEach(clearTimeout);timers=[];document.querySelectorAll('.cue').forEach(e=>e.classList.remove('active'))}
+function play(){if(!cues.length)generate();stopPreview();const total=cues[cues.length-1].end;
+cues.forEach((c,i)=>{timers.push(setTimeout(()=>{document.querySelectorAll('.cue').forEach(e=>e.classList.remove('active'));const el=$('cue'+i);if(el){el.classList.add('active');el.scrollIntoView({block:'nearest',behavior:'smooth'})}
+const words=c.text.split(' ');$('stage').innerHTML=words.map(w=>`<span>${w}</span>`).join(' ');
+words.forEach((w,j)=>timers.push(setTimeout(()=>{const sp=$('stage').children[j];if(sp)sp.classList.add('on')},(c.end-c.start)*1000*j/words.length)));
+$('bar').style.transition='width '+(c.end-c.start)+'s linear';$('bar').style.width=((c.end/total)*100)+'%';
+},c.start*1000))});
+timers.push(setTimeout(()=>{$('stage').textContent='Preview finished — download your .srt.'},total*1000+400))}
+$('gen').onclick=generate;$('play').onclick=play;$('stop').onclick=()=>{stopPreview();$('stage').textContent='Preview stopped.'};
+$('words').oninput=e=>$('wVal').textContent=e.target.value;
+$('sample').onclick=()=>{$('script').value='Welcome back to the studio. Today we are designing a luxury landing page from scratch. Watch the hero section first, because first impressions sell. Then we add 3D cards, a marquee, and pricing. Everything is free and open source. The link is in the description.';generate()};
+$('srt').onclick=()=>{if(!cues.length)generate();const body=cues.map((c,i)=>(i+1)+'\n'+fmt(c.start)+' --> '+fmt(c.end)+'\n'+c.text).join('\n\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/plain'}));a.download='captions.srt';a.click();URL.revokeObjectURL(a.href)};
+$('copy').onclick=async e=>{if(!cues.length)generate();try{await navigator.clipboard.writeText(cues.map(c=>c.text).join('\n'));e.target.textContent='Copied'}catch(err){}setTimeout(()=>e.target.textContent='Copy text',1800)};
+generate();
+</script></body></html>
